@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base: background + text from design tokens */
+@layer base {
+  html {
+    background-color: #E9ECEF; /* bg token */
+    color: #14171F; /* ink token */
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Visible keyboard focus rings using teal token */
+  :focus-visible {
+    outline: 2px solid #16A394;
+    outline-offset: 3px;
+  }
+
+  /* Honour prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
